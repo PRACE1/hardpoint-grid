@@ -1,0 +1,1 @@
+C:\Users\R5\ 5600\ GT\.gemini\antigravity\scratch\hardpoint-grid\target\release\hp-core.exe: C:\Users\R5\ 5600\ GT\.gemini\antigravity\scratch\hardpoint-grid\hp-core\src\main.rs C:\Users\R5\ 5600\ GT\.gemini\antigravity\scratch\hardpoint-grid\vda-indexer\src\lib.rs
