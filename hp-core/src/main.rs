@@ -1,12 +1,29 @@
 use vda_indexer::run_stress_test;
+use okf_router::structure_payload;
 
 fn main() {
     println!("HARDPOINT GRID OS - Luthier Cage Initialized.");
-    println!("Initiating VDA Stress Test...");
     
-    // Target the user's home directory or the entire C:\ drive for the stress test.
-    // We will test the C:\Users drive to avoid permission errors on protected system files,
-    // while still providing a massive file count for the benchmark.
+    // ---------------------------------------------------------
+    // TEST 1: The PII Redaction Engine (OKF Protocol)
+    // ---------------------------------------------------------
+    println!("Initiating OKF Protocol: PII Redaction Engine Test...");
+    let sample_file_path = "C:\\EnterpriseData\\HR_Records\\employee_01.txt";
+    let sensitive_content = "Contact John Doe at john.doe@enterprise.com or call (555) 123-4567. SSN: 123-45-6789. Do not share.";
+    
+    println!("Raw Content: {}", sensitive_content);
+    
+    let okf_payload = structure_payload(sample_file_path, sensitive_content);
+    
+    println!("Sanitized Content: {}", okf_payload.sanitized_content);
+    println!("Redaction Count: {}", okf_payload.redaction_count);
+    println!("OKF JSON Payload Ready for LLM.");
+    println!("--------------------------------------------------");
+
+    // ---------------------------------------------------------
+    // TEST 2: VDA Stress Test
+    // ---------------------------------------------------------
+    println!("Initiating VDA Stress Test...");
     let target_path = "C:\\Users";
     
     println!("Target Path: {}", target_path);
@@ -14,7 +31,6 @@ fn main() {
 
     let result = run_stress_test(target_path);
 
-    println!("--------------------------------------------------");
     println!("STRESS TEST COMPLETE");
     println!("Files Indexed: {}", result.file_count);
     println!("Directories Indexed: {}", result.dir_count);
