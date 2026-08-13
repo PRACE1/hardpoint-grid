@@ -15,6 +15,10 @@ The Luthier Cage (`hp-core`) is a 10-megabyte Rust daemon that intercepts incomi
 ## The Open Knowledge Format (OKF)
 At the core of the engine is the `okf-router`. It reads local enterprise data, strips all Personally Identifiable Information (PII) entirely offline using high-performance regex pattern matching, and structures the sanitized output into the standardized Open Knowledge Format (JSON) for zero-latency consumption by any local edge LLM.
 
+## Sovereign AI Text Detection
+HardPoint includes a custom AI text detection pipeline (`ai_detector/`) optimized for local, offline execution.
+Built specifically for FERPA-compliant academic integrity scanning, the detector utilizes a frozen **MiniLM-L6** embedding model paired with **Pythia-160M** for rolling-window perplexity and burstiness tracking. The system uses a lightweight MLP classification head to catch adversarially "humanized" LLM outputs that bypass standard detectors, doing so completely on-device without piping sensitive essays to external API providers.
+
 ## Benchmarks
 
 ### Index Traversal Velocity (Directory Metadata)
